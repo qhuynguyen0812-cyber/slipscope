@@ -1,0 +1,25 @@
+{
+  "name": "slipscope",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rehearse what a shared AnomaPay expense can reveal on BNB Smart Chain.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "replay": "node tools/replay.mjs"
+  },
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "2.0.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "esbuild": "0.28.2",
+    "viem": "2.58.13"
+  }
+}

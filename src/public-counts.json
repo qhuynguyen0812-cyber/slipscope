@@ -1,0 +1,50 @@
+{
+  "chain": 56,
+  "block": 139495147,
+  "blockHash": "0x969f0e8ca8bb7eda14d4321f02b29dd11711781204c2855bb2c167409e32dee8",
+  "hash": "0x0cb123c957f36b007e1a463478121318cdb24868f76e55319cb3fc0d3bbd1d92",
+  "adapter": "0x96f77c57a9fd3c3bd9fa249ded3d81335bfd053b",
+  "finalIndex": 1067,
+  "steps": [
+    {
+      "position": 1059,
+      "event": "ResourcePayload"
+    },
+    {
+      "position": 1060,
+      "event": "DiscoveryPayload"
+    },
+    {
+      "position": 1061,
+      "event": "ResourcePayload"
+    },
+    {
+      "position": 1062,
+      "event": "DiscoveryPayload"
+    },
+    {
+      "position": 1063,
+      "event": "ResourcePayload"
+    },
+    {
+      "position": 1064,
+      "event": "DiscoveryPayload"
+    },
+    {
+      "position": 1065,
+      "event": "ActionExecuted"
+    },
+    {
+      "position": 1066,
+      "event": "Other"
+    },
+    {
+      "position": 1067,
+      "event": "TransactionExecuted"
+    }
+  ],
+  "consumed": 11,
+  "created": 3,
+  "resources": 3,
+  "discoveries": 3
+}
