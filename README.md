@@ -9,7 +9,7 @@
 ## A 90-second walkthrough
 
 1. A student club owes Mai 48 USDT for prints. Open **Rehearse**. Compare the public view of a private AnomaPay send with a deposit and a withdrawal. Try **Proving service** to see the current trust boundary.
-2. Choose **Group chat**, then **Status only**. Choose the actual stage of the request and press **Select text**. Each template omits all four fields shown in the screenshot. Timing and the conversation can still give clues. Keep the receipt in a restricted ledger.
+2. Choose **Group chat**, then **Status only**. Choose the actual stage of the request and press **Select text**. The note starts at **Requested** each time you reopen it. Changing the language keeps the chosen stage. Check the wording against the ledger before copying. Each template omits all four fields shown in the screenshot. Timing and the conversation can still give clues. Keep the receipt in a restricted ledger.
 3. Open **Check address → Replaced**. Two synthetic copies have a long common prefix and both pass the SDK format check. SlipScope detects that a component differs. **Typo** shows a broken checksum. Nobody needs to paste a real address.
 4. Open **BSC evidence**. Inspect the public event positions. Three commitments do not establish three recipients. Try the four-question **Quiz** and print the recap. Switch between English and Vietnamese with **VI / EN** at any point.
 

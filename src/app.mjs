@@ -56,6 +56,20 @@ const observerNames = () =>
 const fieldNames = () =>
   t(['Sender', 'Recipient', 'Amount', 'Token'], ['Bên gửi', 'Bên nhận', 'Số tiền', 'Token'])
 const note = () => updates[progress][lang]
+const selectionHint = () =>
+  t('Copy only this line. Verify the status first.', 'Chỉ sao chép dòng này sau khi kiểm tra trạng thái.')
+const selectedHint = () =>
+  t('Selected. Use Copy on your device.', 'Đã chọn. Dùng lệnh Sao chép của thiết bị.')
+function wholeNoteSelected(line) {
+  const selection = window.getSelection()
+  return Boolean(
+    selection &&
+      selection.rangeCount === 1 &&
+      line.contains(selection.anchorNode) &&
+      line.contains(selection.focusNode) &&
+      selection.toString() === line.textContent,
+  )
+}
 function updatePanel() {
   const choices = segments(
     'progress',
@@ -67,7 +81,7 @@ function updatePanel() {
   return `<div class="update">${choices}
    <blockquote id="status-note" lang="${t('en', 'vi')}" tabindex="0" dir="auto">${note()}</blockquote>
    <div class="select-row">${button('select-note', t('Select text', 'Chọn nội dung'), 'quiet')}
-   <span id="select-tip" role="status">${t('Copy only this line. Verify the status first.', 'Chỉ sao chép dòng này sau khi kiểm tra trạng thái.')}</span></div></div>`
+   <span id="select-tip" role="status">${selectionHint()}</span></div></div>`
 }
 function readable(val) {
   return (
@@ -389,8 +403,11 @@ function wipe() {
 }
 function render(focus = '', top = false) {
   wipe()
+  say('')
   chrome()
   main.innerHTML = { learn, check: comparePanel, chain, quiz: quizPanel }[route()]()
+  // Keep the stage during translation, but never carry a completed refund into a fresh note.
+  if (!by('status-note')) progress = 'requested'
   if (route() === 'check') verdict()
   if (focus) by(focus)?.focus({ preventScroll: true })
   if (top) window.scrollTo(0, 0)
@@ -447,10 +464,7 @@ document.addEventListener('click', (event) => {
     for (const node of main.querySelectorAll('[data-progress]'))
       node.setAttribute('aria-pressed', String(node.dataset.progress === progress))
     by('status-note').textContent = note()
-    by('select-tip').textContent = t(
-      'Copy only this line. Verify the status first.',
-      'Chỉ sao chép dòng này sau khi kiểm tra trạng thái.',
-    )
+    by('select-tip').textContent = selectionHint()
     say(note())
   }
   if (id === 'select-note') {
@@ -464,8 +478,8 @@ document.addEventListener('click', (event) => {
       sel.addRange(range)
     }
     by('select-tip').textContent =
-      sel?.toString() === line.textContent
-        ? t('Selected. Use Copy on your device.', 'Đã chọn. Dùng lệnh Sao chép của thiết bị.')
+      wholeNoteSelected(line)
+        ? selectedHint()
         : t('Select the line manually, then copy.', 'Chọn dòng tin nhắn rồi sao chép.')
   }
   if (d.sample) {
@@ -506,6 +520,15 @@ document.addEventListener('click', (event) => {
   }
   if (id === 'print') window.print()
   if (d.review !== undefined) state = { ...initial, view: questions[Number(d.review)].view || 'public' }
+})
+document.addEventListener('selectionchange', () => {
+  const line = by('status-note')
+  if (!line) return
+  const tip = by('select-tip')
+  const selected = selectedHint()
+  if (wholeNoteSelected(line)) {
+    if (tip.textContent !== selected) tip.textContent = selected
+  } else if (tip.textContent === selected) tip.textContent = selectionHint()
 })
 main.addEventListener('input', (e) => {
   if (['known', 'copy'].includes(e.target.id)) {
