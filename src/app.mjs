@@ -4,6 +4,9 @@ import { training, compare, changedParts } from './compare.mjs'
 import { scenes, quiz, updates } from './lessons.mjs'
 import { receipt as record, bscscan, explorer, docs, repository, adapter } from './evidence.mjs'
 
+import { start, change, contextLab } from './desk.mjs'
+
+let desk = start()
 const by = (id) => document.getElementById(id)
 const main = by('main')
 const routes = ['learn', 'check', 'chain', 'quiz']
@@ -17,7 +20,7 @@ const t = (en, vi) => (lang ? vi : en)
 const say = (s) => {
   by('announce').textContent = s
 }
-const route = () => (routes.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'learn')
+const route = () => (routes.includes(location.hash.slice(1)) || location.hash === '#context' ? location.hash.slice(1) : 'learn')
 const link = (href, label) =>
   `<a class="external" href="${href}" target="_blank" rel="noopener noreferrer">${label} ${icon('out', 15)}<span class="sr"> ${t('opens a new tab', 'mở thẻ mới')}</span></a>`
 const arrow = (page, label) => `<a class="action" href="#${page}">${label}${icon('arrow', 18)}</a>`
@@ -36,7 +39,7 @@ function chrome() {
   by('nav').setAttribute('aria-label', t('Main', 'Chính'))
   by('nav').innerHTML = routes
     .map(
-      (id, i) => `<a href="#${id}" ${route() === id ? 'aria-current="page"' : ''}>${navNames()[i]}</a>`,
+      (id, i) => `<a href="#${id}" ${route() === id || (route() === 'context' && id === 'learn') ? 'aria-current="page"' : ''}>${navNames()[i]}</a>`,
     )
     .join('')
   by('skip').textContent = t('Skip to main content', 'Đến nội dung chính')
@@ -44,7 +47,7 @@ function chrome() {
   by('lang').setAttribute('aria-label', t('VI · Tiếng Việt', 'EN · English'))
   by('help').setAttribute('aria-label', t('Sources and limits', 'Nguồn và giới hạn'))
   by('help').innerHTML = icon('info', 20)
-  document.title = navNames()[routes.indexOf(route())] + ' · SlipScope'
+  document.title = (route() === 'context' ? t('Context exercise','Tình huống nhóm') : navNames()[routes.indexOf(route())]) + ' · SlipScope'
   by('foot').innerHTML =
     `<span>${icon('lock', 15)} ${t('Local exercise · No wallet or transfers', 'Thực hành tại máy · Không cần ví hay chuyển tiền')}</span><div>${button('sources', t('Sources & limits', 'Nguồn & giới hạn'))} ${link(repository, 'GitHub')}</div>`
 }
@@ -187,7 +190,8 @@ function learn() {
     `<div class="stage">${paper(item)}
  <section class="controls"><fieldset class="audience"><legend>${t('Choose a viewer', 'Chọn người xem')}</legend><div class="viewers">${audience}</div></fieldset>
  ${control}<div class="why"><h2>${headline}</h2>${safer}<p>${desc}</p></div>
- <div class="actions">${next}${button('reset', icon('reset', 16) + t('Reset', 'Đặt lại'), 'quiet')}</div></section></div>`
+ <div class="actions">${next}${button('reset', icon('reset', 16) + t('Reset', 'Đặt lại'), 'quiet')}</div></section></div>
+ <a href="#context" class="contextLink"><span><strong>${t('Can a short note give the request away?', 'Tin ngắn có thể làm lộ khoản chi nào?')}</strong><small>${t('Try the same words on two fictional club lists.', 'Thử cùng một tin với hai danh sách giả định của câu lạc bộ.')}</small></span>${icon('arrow',21)}</a>`
   )
 }
 const resultText = () => ({
@@ -405,7 +409,7 @@ function render(focus = '', top = false) {
   wipe()
   say('')
   chrome()
-  main.innerHTML = { learn, check: comparePanel, chain, quiz: quizPanel }[route()]()
+  main.innerHTML = { learn, check: comparePanel, chain, quiz: quizPanel, context: () => contextLab(desk, lang) }[route()]()
   // Keep the stage during translation, but never carry a completed refund into a fresh note.
   if (!by('status-note')) progress = 'requested'
   if (route() === 'check') verdict()
@@ -434,6 +438,19 @@ document.addEventListener('click', (event) => {
   const el = event.target.closest('button,[data-review]')
   if (!el) return
   const { id, dataset: d } = el
+  if (d.clue !== undefined && route() === 'context') {
+    desk = change(desk, d.clue)
+    const response = ['group', 'private'].includes(d.clue)
+    const reset = d.clue === 'restart'
+    render(response ? 'decision' : reset ? 'clue-switch' : id)
+    if (response) by('decision').scrollIntoView({ block: 'nearest' })
+    else {
+      say([by('which-week').textContent, by('draft-copy').textContent, by('fit-number').textContent,
+        by('fit-label').textContent, by('same-words')?.innerText || ''].join(' · '))
+      if (reset) by('clue-switch').scrollIntoView({ block: 'center' })
+    }
+    return
+  }
   if (id === 'lang') {
     const values =
       route() === 'check'
@@ -550,6 +567,7 @@ by('skip').addEventListener('click', (event) => {
 })
 window.addEventListener('hashchange', () => {
   by('info').close()
+  if (route() !== 'context') desk = start()
   render('main', true)
 })
 render()

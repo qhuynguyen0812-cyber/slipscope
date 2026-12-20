@@ -22,6 +22,23 @@ The example club, Mai, the expense for printing photos, the two abbreviated wall
 - Screenshot fields illustrate a deliberately overshared receipt. No actual AnomaPay screen is reproduced. The app models information disclosure, not the cryptographic protocol.
 - The three bilingual update templates in [lessons.mjs](src/lessons.mjs) contain fixed text. “Select text” selects one line. It never writes to the clipboard or opens a messenger. The treasurer still has to check the actual status, decide whether a message is appropriate and keep any required records privately.
 
+## Hold the message fixed and change the audience’s information
+
+[The context exercise](https://qhuynguyen0812-cyber.github.io/slipscope/#context) uses two invented sheets of eight requests each. Everyone in the example already knows the list for that week. All requests have the same stage. The three optional clues are expense category (printing), day (Tuesday) and time (evening). A row matches exactly when every selected clue holds for that row. An omitted clue imposes no condition. The exercise never associates a row with the BSC example or the address tool.
+
+| Draft clues | Week A matches | Week B matches |
+| --- | --- | --- |
+| None | 8 | 8 |
+| Printing, Tuesday and evening | A01 | B06 |
+| Printing and Tuesday | A01, A07 | B06 |
+| Printing only | A01, A03, A05, A07 | B06 |
+
+The group asks specifically about printing. Within this exercise, a group reply should mention printing, match multiple requests and use the fewest clues that meet both conditions. In A, just the expense category works. In B, adding clues can only keep or reduce the matches, so no group draft meets both conditions. Private is the preferred channel in B regardless of the draft on screen. It still matters who has access to the private conversation.
+
+Matching counts describe this example only. A row is a request, and two requests might concern the same person. A reader may know extra facts. A result of 4/8 gives neither a probability nor a guarantee of anonymity. The app never identifies participants, contacts a messenger or attempts to link public transactions.
+
+[Unit tests](test/context.test.mjs) enumerate all 32 combinations of week, clue set and reply channel. [State tests](test/desk.test.mjs) check both orders of play, unchanged text, first decisions and resets. [Browser checks](qa/context_flow.py) cover both languages at seven widths. The first decision for each week stays in this view through edits and language switches. Clear the exercise or move to a different section to reset it. A printout can include the first choices and the current draft.
+
 ## A checksum answers a smaller question
 
 [compare.mjs](src/compare.mjs) rejects unsupported lengths and characters, then uses [Anoma App SDK 2.0.1](https://www.npmjs.com/package/@anomaorg/anoma-app-sdk/v/2.0.1). Each candidate has to round-trip through `decodePayAddress` and `encodePayAddress`. The decoded format is 135 bytes. Three 33-byte public-key fields and a 32-byte nullifier key commitment are followed by four checksum bytes. CRC32 can detect accidental corruption. Someone replacing the whole address can supply a different valid checksum.

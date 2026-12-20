@@ -1469,3 +1469,111 @@ dialog::backdrop {
     content: 'Đã ẩn địa chỉ trên bản in để giữ riêng tư.';
   }
 }
+
+/* Fixed teaching data, independent of the address comparison. */
+.contextLink {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:18px 22px;margin-top:26px;background:var(--light);border-radius:19px;color:var(--pine);text-decoration:none}
+.contextLink small {display:block;font-size:.85rem;color:#38564b;margin-top:3px}
+.contextLink:hover {text-decoration:underline}
+.contextLab .intro h1 {font-size:clamp(2.15rem,4.1vw,3.9rem)}
+.contextLab .intro {padding:clamp(22px,4vh,42px) 0 24px}
+.contextLab .intro>p:last-child {max-width:960px;font-size:1rem}
+.desk {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,45px);align-items:start}
+.draft,.requests {padding:clamp(18px,2.4vw,34px);border-radius:24px}
+.draft {background:var(--sheet);border:1px solid var(--line)}
+.draft-top,.choicesDesk,.count-line,.chipset {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.draft-top {justify-content:space-between;margin-bottom:16px}
+.draft-top b {font:620 1.6rem var(--title);letter-spacing:-.04em}
+.draft .quiet {border:1px solid #b5c4b8;border-radius:30px;min-height:43px}
+.chipset {gap:7px}
+.chipset button {flex:1 1 auto;min-height:45px;padding:8px 10px;border-radius:12px;border:1px solid #a9bcae;gap:5px}
+.chipset button[aria-pressed="true"] {background:#e2f0dd;border-color:#48765d}
+.chipset button:hover {text-decoration:underline}
+.mock {margin:18px 0 10px;padding:15px 18px;background:#f0f0e8;border-radius:18px 18px 18px 2px}
+.mock span {color:var(--slate);font:600 .75rem/1.35 var(--mono)}
+.mock p {color:var(--pine);font-weight:700;font-size:1rem;line-height:1.5;margin-top:5px}
+.count-line {font-size:.88rem;font-weight:650;margin-block:15px}
+.count-line>b {font:620 1.9rem/1 var(--title)}
+.count-line span {display:inline-flex;gap:4px;margin-left:auto}
+.count-line i {width:10px;height:21px;border-radius:4px;background:#dce1d8}
+.count-line .on {background:var(--green)}
+#same-words {display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.82rem;margin:0 0 15px}
+#same-words>b {margin-right:auto}
+#same-words span {padding:5px 8px;border:1px solid var(--line);border-radius:8px}
+#same-words .current {border-color:var(--green);background:var(--light)}
+#same-words span b {margin-left:3px}
+.choicesDesk button {flex:1;min-height:48px;border-radius:14px;line-height:1.3;padding:10px 12px}
+.decision {margin-top:17px;padding:14px 16px;border-radius:12px;border-left:4px solid var(--green);background:#e6efdb}
+.decision.revise {background:#fff0d8;border-color:#985b1c}
+.decision p {color:var(--ink);font-size:.92rem;margin-top:3px}
+.first-clues {padding:12px 0 0;border-top:1px solid var(--line);margin-top:18px;list-style:none;font-size:.81rem;color:var(--slate);display:grid;gap:5px}
+.first-clues li:first-child {font-weight:750;color:var(--ink)}
+.first-clues b {font-family:var(--mono);margin-right:7px}
+.requests {color:white;background-color:var(--pine);background-image:radial-gradient(circle at 2px 2px,#ecf6ce12 1px,transparent 1.2px);background-size:17px 17px}
+.requests h2 {color:var(--sheet);font-size:1.7rem}
+.requests table {width:100%;border-spacing:0 3px;text-align:left;font-size:.88rem;font-variant-numeric:tabular-nums}
+.requests caption,.requests p {color:#e0ede2;text-align:left;font-size:.84rem}
+.requests caption {padding:5px 0 12px;caption-side:top}
+.requests th,.requests td {padding:8px 6px;border:0;line-height:1.4}
+.requests thead th {font-size:.78rem;color:#d2e3d7;font-weight:600}
+.requests tr>:last-child {text-align:center}
+.requests tbody th {font:600 .84rem var(--mono);border-radius:8px 0 0 8px}
+.requests tbody td:last-child {border-radius:0 8px 8px 0}
+.requests tbody .fits {background:var(--lime);color:var(--pine);font-weight:730}
+.requests tbody .miss {background:#285041;color:#e0ece2}
+.requests p {margin-top:11px}
+.desk-note {margin-top:19px;max-width:920px;font-size:.91rem}
+.contextLab>.actions {font-weight:650;font-size:.9rem}
+.contextLab>.actions a {padding:11px 1px}
+@media (max-width:930px){
+  .desk {grid-template-columns:minmax(0,1fr);max-width:660px;margin:auto}
+  .contextLab .intro,.desk-note,.contextLab>.actions {max-width:660px;margin-inline:auto}
+}
+@media (max-width:510px){
+  .contextLink {padding:16px}
+  .draft,.requests {padding:15px;border-radius:18px}
+  .requests table,.requests thead th,.requests tbody th {font-size:clamp(.69rem,3vw,.83rem)}
+  .requests th,.requests td {padding:9px 3px}
+  .draft-top {gap:6px;margin-bottom:11px}
+  .draft-top b {font-size:1.34rem}
+  .draft-top button {font-size:.79rem}
+  #same-words {font-size:.75rem}
+  #same-words span {padding:5px}
+  .chipset button {font-size:.8rem;padding-inline:5px}
+  .count-line {font-size:.82rem;gap:5px}
+  .count-line i {width:6px;height:16px}
+  .mock {padding:11px 13px}
+  .mock p {font-size:.92rem}
+  .choicesDesk {gap:6px}
+  .choicesDesk button {font-size:.82rem;padding-inline:7px}
+}
+@media (forced-colors:active){.requests .fits>* {border-block:1px solid Highlight}}
+@media print {
+  .contextLink,.contextLab button,.choicesDesk,.contextLab .actions,.count-line span,.draft fieldset {display:none!important}
+  .contextLab .intro {padding:10px 0}
+  .contextLab .intro h1 {font-size:24pt}
+  .desk {display:block;max-width:none}
+  .draft,.requests {padding:12px;border-radius:6px;break-inside:avoid;border:1px solid #333}
+  .requests {margin-top:10px}
+  .requests,.requests *,.mock,.decision {background:white!important;color:black!important}
+  .requests table {border-collapse:collapse}
+  .requests th,.requests td {padding:3px 6px;border-bottom:1px solid #bbb}
+  .requests .fits th {border-left:3px solid black}
+  #same-words {margin-block:3px;font-size:9pt}
+  #same-words span {padding:2px 6px}
+  .desk-note {max-width:none}
+  .contextLab .intro {max-width:none;padding:5px 0}
+  body:has(.contextLab) .bar {padding:4px 0}
+  body:has(.contextLab) main {padding-bottom:0}
+  .contextLab .intro h1 {font-size:21pt;margin-block:3px}
+  .contextLab .intro .eyebrow {margin:0}
+  .contextLab .requests p {display:none}
+  .contextLab .requests caption {padding:2px 0 4px}
+  .contextLab .requests th,.contextLab .requests td {padding-block:2px}
+  .contextLab .first-clues {gap:1px}
+  .contextLab .draft,.contextLab .requests {padding-block:6px}
+  .contextLab .desk-note {line-height:1.35;break-inside:avoid}
+  .contextLab .decision,.contextLab .mock {margin-block:3px;padding-block:3px}
+  .contextLab,.contextLab p,.contextLab .intro>p:last-child {font-size:10pt}
+  .contextLab h2,.draft-top b {font-size:14pt}
+  .draft-top,.mock,.count-line,.decision,.first-clues,.desk-note {margin-block:5px;padding-block:3px}
+}

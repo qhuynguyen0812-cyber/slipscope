@@ -18,6 +18,21 @@ Use one screen and two roles. The treasurer controls the screen. The club member
 
 **Transfer task.** A chess club is reviewing a travel reimbursement. Another member wants a public withdrawal link. Draft an update that says only what is known. A good response reflects the review stage, omits both parties, token and amount, and keeps evidence private. Explain why a public link could reveal more than needed.
 
+### Optional two-minute comparison
+
+Open [the club lists](https://qhuynguyen0812-cyber.github.io/slipscope/#context). All eight requests are under review. The group wants an update about printing. Which clues do you really need? Pick group or private, then predict what will change if you keep exactly the same text and switch weeks. Try both before opening the key.
+
+<details>
+<summary>Check your reasoning</summary>
+
+- In week A, all three clues single out A01. Drop Tuesday and Evening. Printing alone answers the question and leaves A01, A03, A05 and A07. The group option meets this exercise’s goal. A private reply is still a cautious choice.
+- In week B, only B06 is about printing. Dropping the expense category would no longer answer the question. Choose private and limit the reply to someone who needs it.
+- Ask what someone who saw the printer on Tuesday might infer. Rows that fit a draft do not measure a person’s privacy.
+
+</details>
+
+**Debrief.** Ask each learner to name the extra clue, explain the change of channel and give one example of outside knowledge. The first choices stay visible through retries. Print a summary if useful. Reset before handing over the device. The app sends nothing and collects no class results.
+
 ## Tiếng Việt
 
 Hai người cùng xem một màn hình. Thủ quỹ thao tác, thành viên câu lạc bộ nói xem mình có thể suy ra điều gì. Nếu học một mình, hãy đoán trước mỗi lần đổi góc nhìn. Chỉ dùng dữ liệu mẫu. Không dán chứng từ thật, thông tin liên hệ hay thông tin đăng nhập.
@@ -33,3 +48,18 @@ Hai người cùng xem một màn hình. Thủ quỹ thao tác, thành viên câ
 **Phút 5 · Đọc bằng chứng.** Mở Dữ liệu BSC và đếm số cam kết. Ba cam kết có chứng minh ba người nhận tiền không? Làm bốn câu hỏi. Bấm Xem lại để ôn phần còn nhầm.
 
 **Thử tình huống mới.** Câu lạc bộ cờ đang xét hoàn chi phí đi lại. Có người xin đường dẫn rút tiền công khai. Hãy soạn một tin đúng tình trạng đang xét, bỏ tên hai bên, loại token và số tiền. Giải thích vì sao nên giữ chứng từ ở nơi giới hạn người xem.
+
+### Thử thêm hai phút với hai danh sách
+
+Mở [bài tập của câu lạc bộ](https://qhuynguyen0812-cyber.github.io/slipscope/#context) và bấm **VI** nếu cần. Cả tám đề nghị đều đang được xét. Nhóm muốn biết tình hình tiền in ảnh. Bạn cần giữ chi tiết nào? Chọn nhắn nhóm hoặc nhắn riêng. Thử đoán điều gì sẽ thay đổi nếu giữ nguyên tin và chuyển sang tuần kia. Làm cả hai tuần trước khi xem đáp án.
+
+<details>
+<summary>Đối chiếu cách giải thích</summary>
+
+- Tuần A, cả ba chi tiết chỉ khớp A01. Bỏ Thứ Ba và Buổi tối. Chỉ giữ In ảnh là đủ trả lời và còn bốn dòng A01, A03, A05, A07. Tin nhắn nhóm đáp ứng bài tập. Nhắn riêng vẫn là lựa chọn thận trọng.
+- Tuần B chỉ có B06 liên quan đến in ảnh. Nếu bỏ cả loại chi, tin sẽ không còn trả lời đúng câu hỏi. Chọn nhắn riêng và chỉ trao đổi với người cần biết.
+- Người biết ai đã tới tiệm in hôm thứ Ba có thể đoán thêm được gì? Số dòng khớp không đo được mức độ riêng tư của một người.
+
+</details>
+
+**Trao đổi cuối buổi.** Mỗi người nêu một chi tiết thừa, lý do đổi kênh và một ví dụ về thông tin người đọc có thể đã biết. Lần chọn đầu vẫn hiện sau khi thử lại. Có thể in bản tóm tắt. Bấm **Làm lại hai tuần** trước khi chuyển máy. Ứng dụng không gửi tin hay thu kết quả của lớp.
