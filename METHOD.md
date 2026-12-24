@@ -75,3 +75,11 @@ This is a reproducibility check against one provider and a pinned observation. I
 [The entry page](src/index.html) uses a restrictive content policy, including `connect-src 'none'`. Fonts and scripts are bundled locally. Address fields are removed from print, cleared on section changes and cleared on page hide. Language switching within the check temporarily preserves the inputs in the tab. No address is placed in a link or analytics event. Browser extensions, operating-system clipboard history, screenshots, host logs and device access are outside the app's control. Open a local copy if the host should receive no page request.
 
 The unit tests use synthetic receipts to exercise mismatches, malformed data and network failures without broadcasting anything. [The browser exercise](qa/browser.py) checks both languages, print visibility, keyboard navigation, the selected status text, address handling, the event summary, quiz and review links. It disables network access during interaction and checks for outbound requests. It cannot substitute for testing with actual treasurers. [Try this short activity](WORKSHOP.md) to assess whether someone can transfer the lesson to a new situation.
+
+## Reply decisions
+
+[Plan a reply](https://qhuynguyen0812-cyber.github.io/slipscope/#reply) uses fixed options. No stage or audience is selected on entry. An unchecked record, an unclear need to share, uncertain contact details or a mixed or identifying batch produces no draft. The person using the guide must make these checks independently. The app cannot authenticate anyone or confirm receipt of funds.
+
+Changing the audience or the stage clears its confirmation. Switching languages preserves the decision and clears the text selection. Starting over, leaving the desk or hiding the page during navigation clears the planner. Nothing writes to the clipboard. Manually copied text remains under the control of the device.
+
+The [unit suite](test/reply.test.mjs) enumerates 490 combinations of stage, audience, confirmation and language, including unsupported values. Only twelve produce a draft. The [browser exercise](qa/reply_flow.py) checks selection, privacy on print, fallback to a verified contact, resets and offline use in both languages. These are software checks. No real club trial has taken place.

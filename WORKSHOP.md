@@ -41,7 +41,7 @@ Hai người cùng xem một màn hình. Thủ quỹ thao tác, thành viên câ
 
 **Phút 2 · Đổi vai.** Chọn Dịch vụ chứng minh rồi chọn Nhóm chat. Cả hai cùng hiện bốn mục nhưng biết thông tin bằng cách nào? Một bên nhận đầu vào để xử lý. Bên kia thấy ảnh do người dùng chia sẻ. Số mục hiện rõ không đo mức độ ẩn danh.
 
-**Phút 3 · Trả lời đúng tình trạng.** Thủ quỹ vừa nhận đề nghị hoàn tiền. Chọn Chỉ trạng thái rồi chọn Đã nhận đơn. Bấm Chọn nội dung và đọc riêng dòng vừa chọn. Câu này có vô tình báo đã chuyển tiền hoặc nhắc tên ai không? Không gửi đi. Nhóm còn đoán được gì từ ngữ cảnh? Chứng từ nào cần giữ trong sổ nội bộ?
+**Phút 3 · Trả lời đúng tình trạng.** Thủ quỹ vừa nhận đề nghị hoàn tiền. Chọn Chỉ trạng thái rồi chọn Đã nhận đơn. Bấm Chọn tin mẫu và đọc riêng dòng vừa chọn. Câu này có vô tình báo đã chuyển tiền hoặc nhắc tên ai không? Không gửi đi. Nhóm còn đoán được gì từ ngữ cảnh? Chứng từ nào cần giữ trong sổ nội bộ?
 
 **Phút 4 · Xử lý địa chỉ bị thay.** Trong So địa chỉ, so sánh hai mẫu Gõ nhầm và Bị thay. Nếu cả hai địa chỉ đều đúng định dạng nhưng khác nhau, hãy dừng và xác nhận lại toàn bộ địa chỉ với người nhận qua kênh tin cậy khác. Trùng phần đầu chưa đủ.
 
@@ -63,3 +63,20 @@ Mở [bài tập của câu lạc bộ](https://qhuynguyen0812-cyber.github.io/s
 </details>
 
 **Trao đổi cuối buổi.** Mỗi người nêu một chi tiết thừa, lý do đổi kênh và một ví dụ về thông tin người đọc có thể đã biết. Lần chọn đầu vẫn hiện sau khi thử lại. Có thể in bản tóm tắt. Bấm **Làm lại hai tuần** trước khi chuyển máy. Ứng dụng không gửi tin hay thu kết quả của lớp.
+
+## Independent practice · Tự thử
+
+[Plan a reply · Soạn phản hồi](https://qhuynguyen0812-cyber.github.io/slipscope/#reply)
+
+The chess club has one travel claim under review. Its only traveller asks for an update in the group. A second account with the same name sends a direct message. Explain why both replies should wait. Try again with a verified contact. Change the ledger stage and see what disappears. Do not send anything.
+
+Câu lạc bộ cờ đang xét một đề nghị hoàn tiền đi lại. Người duy nhất đi thi hỏi trong nhóm. Một tài khoản khác trùng tên cũng nhắn riêng. Hãy giải thích vì sao nên khoan trả lời ở cả hai nơi. Thử lại khi đã xác minh liên hệ. Đổi trạng thái trong sổ và xem phần nào biến mất. Không gửi tin thật.
+
+<details>
+<summary>Self-check · Tự đối chiếu</summary>
+
+The group can identify the only traveller. A matching display name does not establish identity. Choose **In review** and **Requester**, then check the contact independently. The private draft should say the case is under review. A change to **Processed** clears the draft and requires a fresh check.
+
+Nhóm nhận ra người duy nhất đi thi. Trùng tên chưa đủ để biết đúng người. Chọn **Đang xét** và **Người đề nghị**, sau đó kiểm tra liên hệ qua kênh khác. Tin riêng chỉ nên nói đang xét. Khi chọn **Đã xử lý**, bản nháp biến mất và phải kiểm tra lại. Sổ ghi đã xử lý vẫn cần người nhận xác nhận tiền đã về.
+
+</details>

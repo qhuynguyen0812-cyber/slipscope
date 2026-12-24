@@ -1577,3 +1577,89 @@ dialog::backdrop {
   .contextLab h2,.draft-top b {font-size:14pt}
   .draft-top,.mock,.count-line,.decision,.first-clues,.desk-note {margin-block:5px;padding-block:3px}
 }
+
+/* Keep the checklist next to the tear-off note. */
+.practice-links {display:grid;grid-template-columns:1.12fr 1fr;gap:16px;margin-top:26px}
+.practice-links .contextLink {margin:0}
+.practice-links .contextLink + .contextLink {background:var(--pine);color:var(--lime)}
+.practice-links .contextLink + .contextLink small {color:#f5f6e8}
+.plan-link,.reply-tools a,.reply-bottom a {font-size:.88rem;font-weight:750;display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.reply-desk .intro {padding:clamp(22px,4vh,40px) 0 26px}
+.reply-desk h1 {font-size:clamp(2.15rem,4.45vw,4rem)}
+.reply-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(28px,4.35vw,62px)}
+.reply-question + .reply-question {margin-top:22px}
+.reply-question legend {font-size:1rem;line-height:1.55;letter-spacing:-.015em;margin-bottom:10px}
+.reply-question legend span {color:var(--green);font:700 .82rem var(--mono);border-right:1px solid #abbcac;margin-right:11px;padding-right:11px}
+.reply-options {display:flex;flex-wrap:wrap;gap:8px}
+.reply-options button {
+  min-height:48px;flex:1 0 auto;line-height:1.35;max-width:100%;
+  border:1px solid #b3c4b9;border-radius:13px;padding:10px 13px;
+  background:var(--sheet);text-align:left;justify-content:flex-start
+}
+.reply-question:first-child .reply-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.reply-options i {display:grid;flex:none;place-items:center;border:1px solid #80968a;border-radius:50%;width:18px;height:18px}
+.reply-options [aria-pressed=true] {background:var(--light);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.reply-options [aria-pressed=true] i {background:var(--green);color:white;border-color:var(--green)}
+.reply-options button:hover {border-color:var(--green)}
+.reply-tools,.reply-bottom,.reply-select,.reply-rail,.reply-rail span,.reply-tail {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.reply-tools,.reply-bottom,.reply-rail {justify-content:space-between}
+.reply-tools {margin-top:20px;border-top:1px solid var(--line);padding-top:8px}
+.reply-tools button {min-height:44px}
+.reply-preview {
+  background:var(--pine) radial-gradient(circle at 2px 2px,#ecf6ce18 1px,transparent 1.2px);
+  background-size:17px;padding:clamp(18px,2.4vw,32px);border-radius:26px;color:var(--sheet);
+  scroll-margin-block:14px;min-width:0
+}
+.reply-rail {font-weight:750;font-size:.95rem;margin-bottom:24px;color:var(--gold)}
+.ready .reply-rail {color:var(--lime)}
+.reply-rail small {font:600 .73rem var(--mono);letter-spacing:.045em;text-transform:uppercase;color:#e9f1de}
+.reply-paper {
+  background:var(--sheet);color:var(--pine);border-radius:4px;padding:clamp(18px,2.1vw,32px);
+  box-shadow:0 9px 0 -3px var(--gold),0 12px 16px #0002;position:relative
+}
+.ready .reply-paper {box-shadow:0 9px 0 -3px var(--lime),0 12px 16px #0002}
+.reply-paper::before {content:"";position:absolute;top:-7px;left:42%;width:16%;height:16px;background:#f6e4abbf;transform:rotate(-4deg)}
+.reply-paper h2 {font-size:clamp(1.5rem,2.1vw,2rem);line-height:1.16}
+.reply-paper p {font-size:.94rem;margin-top:10px}
+.reply-paper blockquote {
+  padding:17px 0 0;border:0;border-top:1px dashed #9aaca3;border-radius:0;letter-spacing:-.012em;
+  background:none;color:var(--pine);margin:16px 0;line-height:1.5;font-size:1.05rem;
+  font-weight:700;cursor:text;user-select:all
+}
+.reply-paper>.action {margin-top:18px}
+.reply-select span {font-size:.8rem;flex:1 1 112px;color:var(--slate)}
+.reply-tail {margin-top:25px;font-size:.83rem;flex-wrap:nowrap;line-height:1.5;color:#eef4e5}
+.reply-bottom {margin-top:32px;border-top:1px solid var(--line);padding-top:12px}
+.reply-bottom p {font-size:.85rem}
+@media (max-width:930px) {
+  .reply-layout {grid-template-columns:minmax(0,1fr);gap:17px}
+  .reply-desk,.practice-links {max-width:660px;margin-inline:auto}
+  .reply-bottom {margin-top:16px;gap:5px}
+  .reply-tools {margin-top:13px;padding-top:4px}
+  .reply-desk .intro {padding-bottom:20px}
+  .reply-question + .reply-question {margin-top:18px}
+  .practice-links {grid-template-columns:1fr;gap:10px}
+}
+@media (max-width:530px) {
+  .reply-options button {font-size:.84rem;gap:6px;padding:9px}
+  .reply-question legend {font-size:.94rem}
+  .reply-question legend span {padding-right:6px;margin-right:8px}
+  .reply-rail {margin-bottom:19px;font-size:.86rem}
+  .reply-rail small {font-size:.68rem}
+  .reply-preview {border-radius:20px}
+  .reply-tail {margin-top:21px}
+  .reply-desk .intro>p:last-child {font-size:.94rem}
+  .reply-paper p {font-size:.89rem}
+  .reply-tools a,.reply-tools button {font-size:.8rem}
+  .reply-tools {gap:2px 8px}
+}
+@media (forced-colors: active) {
+  .reply-options [aria-pressed=true] {outline:2px solid Highlight}
+  .reply-paper {border:1px solid CanvasText}
+}
+@media print {
+  .practice-links,.reply-layout,.reply-bottom,.plan-link {display:none!important}
+  .reply-desk .intro>p:last-child {display:none}
+  .reply-desk::after {content:'Reply details omitted. Confirm the ledger, audience and channel before sharing.'}
+  html[lang=vi] .reply-desk::after {content:'Đã ẩn nội dung. Trước khi nhắn, hãy kiểm tra sổ, người nhận và kênh trao đổi.'}
+}

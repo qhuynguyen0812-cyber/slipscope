@@ -5,8 +5,11 @@ import { scenes, quiz, updates } from './lessons.mjs'
 import { receipt as record, bscscan, explorer, docs, repository, adapter } from './evidence.mjs'
 
 import { start, change, contextLab } from './desk.mjs'
+import { blankReply, chooseReply } from './reply.mjs'
+import { replyDesk } from './reply-desk.mjs'
 
 let desk = start()
+let reply = blankReply()
 const by = (id) => document.getElementById(id)
 const main = by('main')
 const routes = ['learn', 'check', 'chain', 'quiz']
@@ -20,7 +23,7 @@ const t = (en, vi) => (lang ? vi : en)
 const say = (s) => {
   by('announce').textContent = s
 }
-const route = () => (routes.includes(location.hash.slice(1)) || location.hash === '#context' ? location.hash.slice(1) : 'learn')
+const route = () => ([...routes, 'context', 'reply'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'learn')
 const link = (href, label) =>
   `<a class="external" href="${href}" target="_blank" rel="noopener noreferrer">${label} ${icon('out', 15)}<span class="sr"> ${t('opens a new tab', 'mở thẻ mới')}</span></a>`
 const arrow = (page, label) => `<a class="action" href="#${page}">${label}${icon('arrow', 18)}</a>`
@@ -39,7 +42,7 @@ function chrome() {
   by('nav').setAttribute('aria-label', t('Main', 'Chính'))
   by('nav').innerHTML = routes
     .map(
-      (id, i) => `<a href="#${id}" ${route() === id || (route() === 'context' && id === 'learn') ? 'aria-current="page"' : ''}>${navNames()[i]}</a>`,
+      (id, i) => `<a href="#${id}" ${route() === id || (['context','reply'].includes(route()) && id === 'learn') ? 'aria-current="page"' : ''}>${navNames()[i]}</a>`,
     )
     .join('')
   by('skip').textContent = t('Skip to main content', 'Đến nội dung chính')
@@ -47,7 +50,8 @@ function chrome() {
   by('lang').setAttribute('aria-label', t('VI · Tiếng Việt', 'EN · English'))
   by('help').setAttribute('aria-label', t('Sources and limits', 'Nguồn và giới hạn'))
   by('help').innerHTML = icon('info', 20)
-  document.title = (route() === 'context' ? t('Context exercise','Tình huống nhóm') : navNames()[routes.indexOf(route())]) + ' · SlipScope'
+  const subpages = { context: t('Context exercise','Tình huống nhóm'), reply: t('Plan a reply','Soạn phản hồi') }
+  document.title = (subpages[route()] || navNames()[routes.indexOf(route())]) + ' · SlipScope'
   by('foot').innerHTML =
     `<span>${icon('lock', 15)} ${t('Local exercise · No wallet or transfers', 'Thực hành tại máy · Không cần ví hay chuyển tiền')}</span><div>${button('sources', t('Sources & limits', 'Nguồn & giới hạn'))} ${link(repository, 'GitHub')}</div>`
 }
@@ -60,7 +64,7 @@ const fieldNames = () =>
   t(['Sender', 'Recipient', 'Amount', 'Token'], ['Bên gửi', 'Bên nhận', 'Số tiền', 'Token'])
 const note = () => updates[progress][lang]
 const selectionHint = () =>
-  t('Copy only this line. Verify the status first.', 'Chỉ sao chép dòng này sau khi kiểm tra trạng thái.')
+  t('Practice only. Check the audience before sharing.', 'Mẫu để tập. Kiểm tra người nhận trước khi chia sẻ.')
 const selectedHint = () =>
   t('Selected. Use Copy on your device.', 'Đã chọn. Dùng lệnh Sao chép của thiết bị.')
 function wholeNoteSelected(line) {
@@ -79,12 +83,13 @@ function updatePanel() {
     Object.keys(updates),
     progress,
     t(['Requested', 'In review', 'Processed'], ['Đã nhận đơn', 'Đang xét', 'Đã xử lý']),
-    t('Choose the actual status', 'Chọn trạng thái thực tế'),
+    t('Practice with a sample status', 'Thử với tình trạng mẫu'),
   )
   return `<div class="update">${choices}
    <blockquote id="status-note" lang="${t('en', 'vi')}" tabindex="0" dir="auto">${note()}</blockquote>
-   <div class="select-row">${button('select-note', t('Select text', 'Chọn nội dung'), 'quiet')}
-   <span id="select-tip" role="status">${selectionHint()}</span></div></div>`
+   <div class="select-row">${button('select-note', t('Select sample', 'Chọn tin mẫu'), 'quiet')}
+   <span id="select-tip" role="status">${selectionHint()}</span></div>
+   <a class="plan-link" href="#reply">${t('Check who should get a reply', 'Kiểm tra nên nhắn cho ai')} ${icon('arrow',16)}</a></div>`
 }
 function readable(val) {
   return (
@@ -191,7 +196,8 @@ function learn() {
  <section class="controls"><fieldset class="audience"><legend>${t('Choose a viewer', 'Chọn người xem')}</legend><div class="viewers">${audience}</div></fieldset>
  ${control}<div class="why"><h2>${headline}</h2>${safer}<p>${desc}</p></div>
  <div class="actions">${next}${button('reset', icon('reset', 16) + t('Reset', 'Đặt lại'), 'quiet')}</div></section></div>
- <a href="#context" class="contextLink"><span><strong>${t('Can a short note give the request away?', 'Tin ngắn có thể làm lộ khoản chi nào?')}</strong><small>${t('Try the same words on two fictional club lists.', 'Thử cùng một tin với hai danh sách giả định của câu lạc bộ.')}</small></span>${icon('arrow',21)}</a>`
+ <div class="practice-links"><a href="#context" class="contextLink"><span><strong>${t('Can a short note give the request away?', 'Tin ngắn có thể làm lộ khoản chi nào?')}</strong><small>${t('Test the same words against two club lists.', 'Thử cùng một tin với hai danh sách mẫu.')}</small></span>${icon('arrow',21)}</a>
+ <a href="#reply" class="contextLink"><span><strong>${t('Plan a reply', 'Soạn phản hồi')}</strong><small>${t('Group update, private reply or wait?', 'Báo cả nhóm, nhắn riêng hay chờ thêm?')}</small></span>${icon('arrow',21)}</a></div>`
   )
 }
 const resultText = () => ({
@@ -409,7 +415,7 @@ function render(focus = '', top = false) {
   wipe()
   say('')
   chrome()
-  main.innerHTML = { learn, check: comparePanel, chain, quiz: quizPanel, context: () => contextLab(desk, lang) }[route()]()
+  main.innerHTML = { learn, check: comparePanel, chain, quiz: quizPanel, context: () => contextLab(desk, lang), reply: () => replyDesk(reply,lang) }[route()]()
   // Keep the stage during translation, but never carry a completed refund into a fresh note.
   if (!by('status-note')) progress = 'requested'
   if (route() === 'check') verdict()
@@ -438,6 +444,25 @@ document.addEventListener('click', (event) => {
   const el = event.target.closest('button,[data-review]')
   if (!el) return
   const { id, dataset: d } = el
+  if (d.reply && route() === 'reply') {
+    reply = chooseReply(reply, d.reply, d.option)
+    const destination = id === 'rp-instead' ? 'rp-member' : id === 'rp-reset' ? 'rp-unchecked' : id
+    window.getSelection()?.removeAllRanges()
+    render(destination)
+    const panel = by('reply-output')
+    const answer = ['group','private','contact','narrow','hold','ledger'].includes(panel.dataset.state)
+    say([by('reply-heading').innerText,by('reply-reason').innerText].join('. '))
+    const target = by(destination)
+    if (answer && panel.getBoundingClientRect().bottom > innerHeight) {
+      panel.scrollIntoView({block:'nearest'})
+    } else {
+      const next = target.closest('fieldset').nextElementSibling
+      if (next?.tagName === 'FIELDSET') next.scrollIntoView({block:'nearest'})
+    }
+    if (target.getBoundingClientRect().top < 0 || target.getBoundingClientRect().bottom > innerHeight)
+      target.scrollIntoView({block:'nearest'})
+    return
+  }
   if (d.clue !== undefined && route() === 'context') {
     desk = change(desk, d.clue)
     const response = ['group', 'private'].includes(d.clue)
@@ -484,8 +509,8 @@ document.addEventListener('click', (event) => {
     by('select-tip').textContent = selectionHint()
     say(note())
   }
-  if (id === 'select-note') {
-    const line = by('status-note')
+  if (id === 'select-note' || id === 'reply-select') {
+    const line = by(id === 'reply-select' ? 'reply-note' : 'status-note')
     line.focus({ preventScroll: true })
     const sel = window.getSelection()
     if (sel) {
@@ -494,7 +519,7 @@ document.addEventListener('click', (event) => {
       sel.removeAllRanges()
       sel.addRange(range)
     }
-    by('select-tip').textContent =
+    by(id === 'reply-select' ? 'reply-tip' : 'select-tip').textContent =
       wholeNoteSelected(line)
         ? selectedHint()
         : t('Select the line manually, then copy.', 'Chọn dòng tin nhắn rồi sao chép.')
@@ -539,13 +564,14 @@ document.addEventListener('click', (event) => {
   if (d.review !== undefined) state = { ...initial, view: questions[Number(d.review)].view || 'public' }
 })
 document.addEventListener('selectionchange', () => {
-  const line = by('status-note')
+  const line = by('status-note') || by('reply-note')
   if (!line) return
-  const tip = by('select-tip')
+  const tip = by('select-tip') || by('reply-tip')
   const selected = selectedHint()
   if (wholeNoteSelected(line)) {
     if (tip.textContent !== selected) tip.textContent = selected
-  } else if (tip.textContent === selected) tip.textContent = selectionHint()
+  } else if (tip.textContent === selected) tip.textContent = line.id === 'reply-note'
+    ? t('Check the chat before pasting.', 'Kiểm tra đúng nơi trước khi dán.') : selectionHint()
 })
 main.addEventListener('input', (e) => {
   if (['known', 'copy'].includes(e.target.id)) {
@@ -555,6 +581,10 @@ main.addEventListener('input', (e) => {
 })
 window.addEventListener('pagehide', () => {
   wipe()
+  if (route() === 'reply') {
+    reply = blankReply()
+    render()
+  }
   if (by('result')) {
     markSample('')
     verdict()
@@ -568,6 +598,7 @@ by('skip').addEventListener('click', (event) => {
 window.addEventListener('hashchange', () => {
   by('info').close()
   if (route() !== 'context') desk = start()
+  if (route() !== 'reply') reply = blankReply()
   render('main', true)
 })
 render()

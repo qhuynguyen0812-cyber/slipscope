@@ -83,6 +83,6 @@ export function contextLab(state, lang) {
       </section>
     </div>
     <p class="desk-note">${t('The draft omits sender, recipient, amount and token. The clues come from the club’s own list, outside AnomaPay. Even four matches cannot guarantee anonymity. Other messages or timing may narrow them down.', 'Tin đã bỏ người gửi, người nhận, số tiền và loại token. Manh mối đến từ danh sách riêng của nhóm, nằm ngoài AnomaPay. Ngay cả bốn dòng khớp cũng chưa bảo đảm ẩn danh vì người đọc có thể biết thêm thời điểm hoặc tin khác.')}</p>
-    <div class="actions"><a href="#learn">${t('← Rehearse again','← Về mô phỏng')}</a>${btn('restart',t('Clear both attempts','Làm lại hai tuần'))}</div>
+    <div class="actions"><a href="#learn">${t('← Rehearse again','← Về mô phỏng')}</a>${btn('restart',t('Clear both attempts','Làm lại hai tuần'))}<a href="#reply">${t('Plan a reply', 'Soạn phản hồi')} ${icon('arrow',16)}</a></div>
   </div>`
 }
